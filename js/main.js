@@ -17,7 +17,8 @@ const links = document.getElementById('nav-links');
 const setMenu = (open) => {
     links.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const fr = root.lang === 'fr';
+    toggle.setAttribute('aria-label', open ? (fr ? 'Fermer le menu' : 'Close menu') : (fr ? 'Ouvrir le menu' : 'Open menu'));
 };
 toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
 links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));

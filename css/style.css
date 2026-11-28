@@ -515,3 +515,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     .stat { border-right: 0; border-bottom: 1px solid var(--line); }
     .stat:last-child { border-bottom: 0; }
 }
+
+/* ---------- Language switch ---------- */
+.lang-switch {
+    font-family: var(--mono); font-size: .75rem; font-weight: 500;
+    text-decoration: none; color: var(--ink-2);
+    padding: 6px 9px; border-radius: 6px;
+    border: 1px solid var(--line);
+    margin-right: 4px;
+    transition: color .2s, border-color .2s;
+}
+.lang-switch:hover { color: var(--ink); border-color: var(--ink-3); }

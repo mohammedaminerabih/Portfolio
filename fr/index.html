@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Amine Rabih — Data Science &amp; Machine Learning</title>
+    <meta name="description" content="Mohammed Amine Rabih — Master 2 Intelligence Artificielle, Université de Bordeaux. Recherche un stage de fin d'études de 6 mois en Data Science / Machine Learning à partir de mars 2027.">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="alternate" hreflang="en" href="https://mohammedaminerabih.github.io/Portfolio/">
+    <link rel="alternate" hreflang="fr" href="https://mohammedaminerabih.github.io/Portfolio/fr/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#top" class="nav-logo">Mohammed Amine Rabih</a>
+        <nav aria-label="Navigation principale">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#findings">Analyse</a></li>
+                <li><a href="#education">Formation</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-toggle" aria-label="Basculer le mode sombre" title="Basculer le mode sombre">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <a href="../" class="lang-switch" hreflang="en" lang="en" aria-label="English version">EN</a>
+            <a href="../cv.pdf" target="_blank" rel="noopener" class="btn btn-small">CV</a>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="status-pill"><span class="dot" aria-hidden="true"></span>Disponible pour un stage de 6 mois · dès mars 2027</p>
+                <h1>Je construis des pipelines data &amp; ML qui résistent à l'examen.</h1>
+                <p class="hero-sub">
+                    Étudiant en Master 2 Intelligence Artificielle à l'Université de Bordeaux, je recherche un stage de
+                    fin d'études en <strong>Data Science</strong> ou <strong>Machine Learning</strong>. J'accorde de
+                    l'importance à une évaluation sans fuite de données, à des sources traçables et à un code testé&nbsp;—
+                    et à dire clairement ce qu'un modèle <em>ne sait pas</em> faire.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn">Voir les projets</a>
+                    <a href="https://github.com/mohammedaminerabih" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+                    <a href="https://www.linkedin.com/in/mohammed-amine-rabih-aa502623b/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+                </div>
+            </div>
+            <dl class="hero-facts" aria-label="En bref">
+                <div class="fact">
+                    <dt>Machine &amp; Deep Learning, M1</dt>
+                    <dd><span class="num">197/200</span><span class="fact-note">major de promotion (1er sur 33)</span></dd>
+                </div>
+                <div class="fact">
+                    <dt>Projets de bout en bout</dt>
+                    <dd><span class="num">2</span><span class="fact-note">ML tabulaire · recherche &amp; LLM</span></dd>
+                </div>
+                <div class="fact">
+                    <dt>Tests automatisés (projet RAG)</dt>
+                    <dd><span class="num">136</span><span class="fact-note">tous au vert</span></dd>
+                </div>
+                <div class="fact">
+                    <dt>Basé à</dt>
+                    <dd><span class="num num-text">Bordeaux</span><span class="fact-note">mobile partout en France</span></dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Projets -->
+    <section class="section" id="projects">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Réalisations</p>
+                <h2>Projets</h2>
+            </header>
+
+            <!-- Projet 1 -->
+            <article class="case reveal">
+                <div class="case-head">
+                    <div>
+                        <p class="eyebrow">ML tabulaire · Données ouvertes DVF</p>
+                        <h3>Prédire le prix au m² à Bordeaux</h3>
+                        <p class="case-lede">
+                            Un pipeline de bout en bout sur 3&nbsp;923 ventes de 2024 issues de la base publique DVF, après nettoyage :
+                            acquisition avec contrôle d'intégrité, nettoyage, agrégation des transactions multi-lignes,
+                            variables sans fuite, comparaison de quatre modèles et tableau de bord Streamlit.
+                        </p>
+                    </div>
+                    <a class="repo-link" href="https://github.com/mohammedaminerabih/Bordeaux-real-estate-analysis" target="_blank" rel="noopener">
+                        Voir le code
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </div>
+
+                <dl class="stats">
+                    <div class="stat">
+                        <dt>Erreur absolue moyenne</dt>
+                        <dd><span class="stat-value">888<small> €/m²</small></span><span class="stat-ctx">Random Forest, validation croisée 5 plis</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>vs. baseline médiane</dt>
+                        <dd><span class="stat-value">−17<small>&nbsp;%</small></span><span class="stat-ctx">d'erreur en moins (1&nbsp;067 → 888 €/m²)</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>R²</dt>
+                        <dd><span class="stat-value">0,25<small> ± 0,04</small></span><span class="stat-ctx">sur les 5 plis</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Transactions</dt>
+                        <dd><span class="stat-value">3&nbsp;923</span><span class="stat-ctx">Bordeaux, 2024, après nettoyage</span></dd>
+                    </div>
+                </dl>
+
+                <div class="case-body">
+                    <div>
+                        <h4>Ce que j'ai fait</h4>
+                        <ul class="checks">
+                            <li><strong>Détecté et corrigé une fuite de données :</strong> le prix de vente s'était glissé parmi les variables (R² &gt; 0,95). Je l'ai retiré, puis j'ai réintégré la surface, que j'avais exclue à tort.</li>
+                            <li>Retiré toutes les variables issues de la date de vente, inconnue au moment de l'annonce.</li>
+                            <li>Découpage avant le feature engineering : encodages appris sur l'entraînement uniquement, et réappris dans chaque pli de validation croisée.</li>
+                            <li>Remplacé un code postal ordinal par des zones one-hot, avec des tests de régression sur les cas limites.</li>
+                        </ul>
+                    </div>
+                    <figure class="chart" aria-labelledby="mae-title">
+                        <figcaption>
+                            <span id="mae-title" class="chart-title">MAE sur le jeu de test, par modèle</span>
+                            <span class="chart-sub">€/m², plus bas = meilleur · même découpage 80/20, 785 ventes de test</span>
+                        </figcaption>
+                        <ul class="bars" role="list">
+                            <li class="bar-row" data-tip="Baseline médiane — MAE 1 013,60 €/m², R² −0,01">
+                                <span class="bar-label">Baseline médiane</span>
+                                <span class="bar-track"><span class="bar" style="--v:1013.6"></span></span>
+                                <span class="bar-value">1&nbsp;014</span>
+                            </li>
+                            <li class="bar-row" data-tip="Régression linéaire — MAE 881,13 €/m², R² 0,19">
+                                <span class="bar-label">Régression linéaire</span>
+                                <span class="bar-track"><span class="bar" style="--v:881.13"></span></span>
+                                <span class="bar-value">881</span>
+                            </li>
+                            <li class="bar-row" data-tip="Gradient Boosting — MAE 867,33 €/m², R² 0,18">
+                                <span class="bar-label">Gradient Boosting</span>
+                                <span class="bar-track"><span class="bar" style="--v:867.33"></span></span>
+                                <span class="bar-value">867</span>
+                            </li>
+                            <li class="bar-row is-best" data-tip="Random Forest (retenu) — MAE 846,80 €/m², R² 0,21">
+                                <span class="bar-label">Random Forest <em>retenu</em></span>
+                                <span class="bar-track"><span class="bar" style="--v:846.8"></span></span>
+                                <span class="bar-value">847</span>
+                            </li>
+                        </ul>
+                    </figure>
+                </div>
+
+                <p class="limits">
+                    <strong>Limites assumées.</strong> Un R² de 0,25 signifie que le modèle n'explique qu'une partie des variations de prix.
+                    Les plis sont des découpages aléatoires au sein de Bordeaux 2024, pas des tests sur des années futures ou des quartiers non vus.
+                    Les validations spatiale et temporelle sont la prochaine étape.
+                </p>
+
+                <ul class="tags" aria-label="Technologies">
+                    <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>unittest</li><li>Jupyter</li>
+                </ul>
+            </article>
+
+            <!-- Projet 2 -->
+            <article class="case reveal">
+                <div class="case-head">
+                    <div>
+                        <p class="eyebrow">Recherche &amp; LLM · Droit de l'urbanisme</p>
+                        <h3>Un assistant à réponses sourcées sur le règlement d'urbanisme de Bordeaux</h3>
+                        <p class="case-lede">
+                            Un système RAG sur le règlement écrit de la zone UM8 du PLUi de Bordeaux Métropole, construit en
+                            Python natif, sans LangChain ni LlamaIndex. Chaque réponse doit citer un article et une page PDF
+                            effectivement retrouvés. Sinon, le système s'abstient.
+                        </p>
+                    </div>
+                    <a class="repo-link" href="https://github.com/mohammedaminerabih/RAG" target="_blank" rel="noopener">
+                        Voir le code
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </div>
+
+                <dl class="stats">
+                    <div class="stat">
+                        <dt>Recall@1, recherche hybride</dt>
+                        <dd><span class="stat-value">75 → 87,5<small>&nbsp;%</small></span><span class="stat-ctx">dense seul vs. dense + BM25 (RRF), jeu de dév.</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Recall@1, jeu de test gelé</dt>
+                        <dd><span class="stat-value">90<small>&nbsp;%</small></span><span class="stat-ctx">baseline dense · MRR 0,95 · 20 questions répondables</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Passages indexés</dt>
+                        <dd><span class="stat-value">130</span><span class="stat-ctx">segments fidèles aux articles, sur 38 pages PDF</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Tests automatisés</dt>
+                        <dd><span class="stat-value">136</span><span class="stat-ctx">extraction → recherche → citations</span></dd>
+                    </div>
+                </dl>
+
+                <ol class="pipeline" aria-label="Pipeline">
+                    <li><span class="step-n">01</span>PDF officiel<small>provenance SHA-256</small></li>
+                    <li><span class="step-n">02</span>Extraction<small>pypdf vs. pdfplumber</small></li>
+                    <li><span class="step-n">03</span>Découpage<small>par article</small></li>
+                    <li><span class="step-n">04</span>Recherche hybride<small>E5 + FAISS · BM25 · RRF</small></li>
+                    <li><span class="step-n">05</span>Réponse citée<small>ou abstention</small></li>
+                </ol>
+
+                <div class="case-body case-body--single">
+                    <div>
+                        <h4>Ce que j'ai fait</h4>
+                        <ul class="checks">
+                            <li>Comparé deux extracteurs PDF page par page, en choisissant par page celui qui conserve les indices de hauteur ; relié la pagination imprimée aux pages physiques du PDF pour que les citations pointent vers la bonne page.</li>
+                            <li>Séparé un jeu de développement et un jeu de test gelé, avec des questions hors périmètre, et choisi la recherche hybride sur le jeu de dév. avant de toucher au test.</li>
+                            <li>Exclu les tableaux dont l'extraction ne préserve pas les lignes et colonnes, avec des tests qui garantissent cette exclusion.</li>
+                            <li>Génération « fail-closed » : un garde-fou de périmètre bloque les questions qui dépendent des plans ou annexes, et toute citation invérifiable transforme la réponse en abstention.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="limits">
+                    <strong>État d'avancement.</strong> Les phases 0 à 8 sont terminées. Suite : audit manuel de la fidélité
+                    des réponses, puis un service FastAPI testé sous Docker. Les jeux d'évaluation sont petits (8 et 20 questions
+                    répondables) : une question fait varier le Recall de 12,5 et 5 points respectivement.
+                </p>
+
+                <ul class="tags" aria-label="Technologies">
+                    <li>Python</li><li>sentence-transformers</li><li>multilingual-e5-small</li><li>FAISS</li><li>BM25</li><li>pytest</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- Analyse -->
+    <section class="section section-alt" id="findings">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Analyse exploratoire</p>
+                <h2>Ce que montrent les données de Bordeaux</h2>
+                <p class="section-intro">3&nbsp;923 ventes de maisons et d'appartements en 2024 (DVF), après nettoyage et filtrage des valeurs aberrantes.</p>
+            </header>
+
+            <dl class="mini-stats reveal">
+                <div><dt>Prix médian</dt><dd>4&nbsp;302 €/m²</dd></div>
+                <div><dt>50&nbsp;% central des ventes</dt><dd>3&nbsp;553–5&nbsp;217 €/m²</dd></div>
+                <div><dt>Médiane, maisons</dt><dd>4&nbsp;913 €/m²</dd></div>
+                <div><dt>Médiane, appartements</dt><dd>4&nbsp;191 €/m²</dd></div>
+            </dl>
+
+            <div class="gallery">
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="../images/price_distribution.png" aria-label="Agrandir : distribution des prix">
+                        <img src="../images/price_distribution.png" alt="Histogramme du prix au mètre carré à Bordeaux, asymétrique à droite" loading="lazy">
+                    </button>
+                    <figcaption><strong>Des prix asymétriques.</strong> La plupart des ventes se situent entre 3&nbsp;500 et 5&nbsp;200 €/m², avec une longue traîne de biens haut de gamme.</figcaption>
+                </figure>
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="../images/price_by_property_type.png" aria-label="Agrandir : maisons et appartements">
+                        <img src="../images/price_by_property_type.png" alt="Boîtes à moustaches du prix au mètre carré pour les maisons et les appartements" loading="lazy">
+                    </button>
+                    <figcaption><strong>Maisons vs. appartements.</strong> Les maisons ont une médiane au m² plus élevée, mais les deux distributions se chevauchent largement.</figcaption>
+                </figure>
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="../images/price_by_top10_postal_codes.png" aria-label="Agrandir : prix par code postal">
+                        <img src="../images/price_by_top10_postal_codes.png" alt="Diagramme en barres du prix moyen au mètre carré pour les cinq codes postaux de Bordeaux" loading="lazy">
+                    </button>
+                    <figcaption><strong>L'emplacement compte.</strong> Le 33000, centre historique, arrive en tête avec environ 4&nbsp;800 €/m² en moyenne. Les autres codes postaux se situent vers 4&nbsp;100–4&nbsp;300.</figcaption>
+                </figure>
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="../images/correlation_heatmap.png" aria-label="Agrandir : matrice de corrélation">
+                        <img src="../images/correlation_heatmap.png" alt="Matrice de corrélation entre prix au mètre carré, surface, nombre de pièces, coordonnées et valeur foncière" loading="lazy">
+                    </button>
+                    <figcaption><strong>La surface prédit mal le prix unitaire.</strong> Le prix au m² n'est presque pas corrélé à la surface : ce sont l'emplacement et la qualité qui le déterminent.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formation -->
+    <section class="section" id="education">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Université de Bordeaux</p>
+                <h2>Formation</h2>
+            </header>
+            <ol class="timeline">
+                <li class="reveal">
+                    <span class="when">2026 — en cours</span>
+                    <div>
+                        <h3>Master 2 Informatique, parcours Intelligence Artificielle</h3>
+                        <p>Apprentissage par renforcement, architectures de réseaux neuronaux avancées, deep learning en vision par ordinateur, IA explicable, représentation des connaissances, IA et éthique.</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="when">2025 — 2026</span>
+                    <div>
+                        <h3>Master 1 Informatique</h3>
+                        <p><span class="highlight">Machine Learning &amp; Deep Learning : 197/200, major de promotion (1er sur 33).</span> Analyse, classification et indexation des données, connaissance et raisonnement, projet de programmation en équipe.</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="when">2022 — 2025</span>
+                    <div>
+                        <h3>Licence Informatique</h3>
+                        <p>Algorithmique avancée, complexité, programmation système, génie logiciel, probabilités et statistiques.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Compétences -->
+    <section class="section section-alt" id="skills">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Boîte à outils</p>
+                <h2>Compétences</h2>
+            </header>
+            <div class="skills">
+                <div class="skill reveal">
+                    <h3>Machine Learning</h3>
+                    <p>scikit-learn, ingénierie des variables, validation croisée, prévention des fuites de données, analyse d'erreurs. Métriques : MAE, RMSE, R², Recall@k, MRR.</p>
+                </div>
+                <div class="skill reveal">
+                    <h3>Recherche d'information &amp; LLM</h3>
+                    <p>Pipelines RAG, embeddings de phrases, FAISS, BM25, fusion de classements, validation des citations.</p>
+                </div>
+                <div class="skill reveal">
+                    <h3>Deep Learning <span class="muted">(cours et TP)</span></h3>
+                    <p>PyTorch, CNN, Transformers, explicabilité (Grad-CAM).</p>
+                </div>
+                <div class="skill reveal">
+                    <h3>Ingénierie</h3>
+                    <p>Python, SQL, C, C++, pandas, NumPy, Streamlit, Jupyter, Git/GitHub, Linux, tests automatisés.</p>
+                </div>
+            </div>
+            <p class="langs reveal"><strong>Langues :</strong> français (courant) · anglais (professionnel) · arabe (langue maternelle)</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+        <div class="container contact-inner reveal">
+            <h2>Parlons des données de votre équipe.</h2>
+            <p>Je recherche un stage de fin d'études de 6 mois en Data Science ou Machine Learning, à partir de mars 2027.</p>
+            <div class="hero-cta">
+                <a href="mailto:mohammed.amine.rabih@outlook.com" class="btn">mohammed.amine.rabih@outlook.com</a>
+                <a href="../cv.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Télécharger le CV</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© 2026 Mohammed Amine Rabih</span>
+        <span>
+            <a href="https://github.com/mohammedaminerabih" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/mohammed-amine-rabih-aa502623b/" target="_blank" rel="noopener">LinkedIn</a>
+        </span>
+    </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Figure agrandie">
+    <img src="" alt="">
+    <button class="lightbox-close" aria-label="Fermer">×</button>
+</dialog>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
