@@ -1,147 +1,78 @@
-// Theme Toggle dark or light
-
-const themeToggle = document.getElementById('theme-toggle');
-const html = document.documentElement;
-
-// Load saved theme or default to system preference
-function getPreferredTheme() {
-    const saved = localStorage.getItem('theme');
-    if (saved) return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function setTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-}
-
-// Initialize theme before paint
-setTheme(getPreferredTheme());
-
-// Toggle on click
-themeToggle.addEventListener('click', () => {
-    const current = html.getAttribute('data-theme');
-    setTheme(current === 'dark' ? 'light' : 'dark');
+// ---------- Theme ----------
+const root = document.documentElement;
+document.getElementById('theme-toggle').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
 });
-
-// Listen for system theme changes
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
-    }
+    if (!localStorage.getItem('theme')) root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
 });
 
-// Navigation
+// ---------- Nav ----------
 const nav = document.getElementById('nav');
-const navToggle = document.getElementById('nav-toggle');
-const navLinks = document.getElementById('nav-links');
+const toggle = document.getElementById('nav-toggle');
+const links = document.getElementById('nav-links');
 
-// Scroll shadow on nav
-window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 10);
-});
+const setMenu = (open) => {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
 
-// Mobile menu toggle
-navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('active');
-    navLinks.classList.toggle('open');
-});
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
 
-// Close mobile menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navToggle.classList.remove('active');
-        navLinks.classList.remove('open');
+// Highlight the section in view
+const navAnchors = [...links.querySelectorAll('a')];
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
     });
+}, { rootMargin: '-45% 0px -50% 0px' });
+navAnchors.forEach((a) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) sectionObserver.observe(target);
 });
 
-// Close mobile menu on outside click
-document.addEventListener('click', (e) => {
-    if (!nav.contains(e.target)) {
-        navToggle.classList.remove('active');
-        navLinks.classList.remove('open');
-    }
-});
-
-// Scroll reveal
-const revealElements = document.querySelectorAll(
-    '.section-title, .project-card, .skill-group, .about-content, .contact-links, .metric-card, .chart-card, .results-intro'
-);
-
+// ---------- Reveal on scroll ----------
 const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('in');
             revealObserver.unobserve(entry.target);
         }
     });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+// ---------- Bar chart tooltip ----------
+const tip = document.getElementById('tooltip');
+document.querySelectorAll('.bar-row').forEach((row) => {
+    row.addEventListener('mousemove', (e) => {
+        tip.textContent = row.dataset.tip;
+        tip.hidden = false;
+        const pad = 14;
+        const w = tip.offsetWidth;
+        const x = Math.min(e.clientX + pad, window.innerWidth - w - 8);
+        tip.style.left = x + 'px';
+        tip.style.top = (e.clientY + pad) + 'px';
+    });
+    row.addEventListener('mouseleave', () => { tip.hidden = true; });
 });
 
-revealElements.forEach((el, index) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(16px)';
-    el.style.transition = `opacity 0.5s ease ${index * 0.04}s, transform 0.5s ease ${index * 0.04}s`;
-    revealObserver.observe(el);
-});
-
-// Chart card image zoom on click
-document.querySelectorAll('.chart-card img').forEach(img => {
-    img.style.cursor = 'zoom-in';
-
-    img.addEventListener('click', () => {
-        // Create overlay
-        const overlay = document.createElement('div');
-        overlay.style.cssText = `
-            position: fixed; inset: 0; z-index: 9999;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex; align-items: center; justify-content: center;
-            cursor: zoom-out;
-            animation: fadeIn 0.2s ease;
-        `;
-
-        const zoomedImg = document.createElement('img');
-        zoomedImg.src = img.src;
-        zoomedImg.alt = img.alt;
-        zoomedImg.style.cssText = `
-            max-width: 90vw; max-height: 90vh;
-            border-radius: 8px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
-            animation: scaleIn 0.25s ease;
-        `;
-
-        overlay.appendChild(zoomedImg);
-        document.body.appendChild(overlay);
-        document.body.style.overflow = 'hidden';
-
-        // Close on click
-        overlay.addEventListener('click', () => {
-            overlay.style.animation = 'fadeOut 0.2s ease forwards';
-            setTimeout(() => {
-                document.body.removeChild(overlay);
-                document.body.style.overflow = '';
-            }, 200);
-        });
-
-        // Close on Escape
-        const handleEsc = (e) => {
-            if (e.key === 'Escape') {
-                overlay.click();
-                document.removeEventListener('keydown', handleEsc);
-            }
-        };
-        document.addEventListener('keydown', handleEsc);
+// ---------- Figure lightbox ----------
+const box = document.getElementById('lightbox');
+const boxImg = box.querySelector('img');
+document.querySelectorAll('.shot-img').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const img = btn.querySelector('img');
+        boxImg.src = btn.dataset.full;
+        boxImg.alt = img.alt;
+        box.showModal();
     });
 });
-
-// Inject keyframe animations
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
-    @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-`;
-document.head.appendChild(style);
+box.addEventListener('click', () => box.close());

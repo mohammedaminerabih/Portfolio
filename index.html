@@ -1,264 +1,397 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Amine Rabih — Portfolio</title>
-    <meta name="description" content="Portfolio of Mohammed Amine Rabih — M2 Computer Science, AI Track, University of Bordeaux.">
+    <title>Mohammed Amine Rabih — Data Science &amp; Machine Learning</title>
+    <meta name="description" content="Mohammed Amine Rabih — M2 Artificial Intelligence, University of Bordeaux. Looking for a 6-month Data Science / Machine Learning internship from March 2027.">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <nav class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#hero" class="nav-logo">M.A.R.</a>
-            <div class="nav-right">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#results">Results</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="hero" id="hero">
-        <div class="container">
-            <p class="hero-greeting">Hi, I'm</p>
-            <h1 class="hero-name">Mohammed Amine Rabih</h1>
-            <p class="hero-title">M2 Computer Science — AI Track, University of Bordeaux</p>
-            <p class="hero-tagline">Aspiring Data Scientist / ML Engineer</p>
-            <div class="hero-links">
-                <a href="https://github.com/mohammedaminerabih" target="_blank" rel="noopener" class="hero-link" aria-label="GitHub">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/mohammed-amine-rabih-aa502623b/" target="_blank" rel="noopener" class="hero-link" aria-label="LinkedIn">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    LinkedIn
-                </a>
-                <a href="mailto:mohammed.amine.rabih@outlook.com" class="hero-link" aria-label="Email">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    Email
-                </a>
-                <a href="cv.pdf" target="_blank" class="hero-link" aria-label="CV">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                    CV
-                </a>
-            </div>
+<header class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#top" class="nav-logo">Mohammed Amine Rabih</a>
+        <nav aria-label="Main">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#findings">Findings</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <a href="cv.pdf" target="_blank" rel="noopener" class="btn btn-small">CV</a>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span>
+            </button>
         </div>
-    </section>
+    </div>
+</header>
 
-    <!-- About -->
-    <section class="section" id="about">
-        <div class="container">
-            <h2 class="section-title">About</h2>
-            <div class="about-content">
-                <p>
-                    I'm a Computer Science student at the University of Bordeaux, currently in my second year of Master's 
-                    (M2) on the Artificial Intelligence track. My academic path — Licence, M1, and M2 — has been focused 
-                    on building a strong foundation in both software engineering and machine learning.
+<main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="status-pill"><span class="dot" aria-hidden="true"></span>Open to a 6-month internship · from March 2027</p>
+                <h1>I build data &amp; ML pipelines that hold up under scrutiny.</h1>
+                <p class="hero-sub">
+                    M2 student in Artificial Intelligence at the University of Bordeaux, looking for an end-of-studies
+                    internship in <strong>Data Science</strong> or <strong>Machine Learning</strong>. I care about
+                    leakage-free evaluation, traceable sources and tested code&nbsp;— and about saying what a model
+                    <em>can't</em> do.
                 </p>
-                <p>
-                    My main interests lie in <strong>Machine Learning</strong>, <strong>Natural Language Processing</strong>, 
-                    <strong>Large Language Models</strong>, and <strong>Retrieval-Augmented Generation (RAG)</strong>. 
-                    I enjoy working on end-to-end data projects — from messy raw data to clean analysis and, eventually, 
-                    deployable models.
-                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn">See the projects</a>
+                    <a href="https://github.com/mohammedaminerabih" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+                    <a href="https://www.linkedin.com/in/mohammed-amine-rabih-aa502623b/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+                </div>
             </div>
+            <dl class="hero-facts" aria-label="At a glance">
+                <div class="fact">
+                    <dt>Machine &amp; Deep Learning, M1</dt>
+                    <dd><span class="num">197/200</span><span class="fact-note">1st of 33 students</span></dd>
+                </div>
+                <div class="fact">
+                    <dt>End-to-end projects</dt>
+                    <dd><span class="num">2</span><span class="fact-note">tabular ML · retrieval &amp; LLMs</span></dd>
+                </div>
+                <div class="fact">
+                    <dt>Automated tests (RAG project)</dt>
+                    <dd><span class="num">136</span><span class="fact-note">all passing</span></dd>
+                </div>
+                <div class="fact">
+                    <dt>Based in</dt>
+                    <dd><span class="num num-text">Bordeaux</span><span class="fact-note">mobile anywhere in France</span></dd>
+                </div>
+            </dl>
         </div>
     </section>
 
     <!-- Projects -->
-    <section class="section section-alt" id="projects">
+    <section class="section" id="projects">
         <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
+            <header class="section-head">
+                <p class="eyebrow">Selected work</p>
+                <h2>Projects</h2>
+            </header>
 
-                <!-- Project 1: Bordeaux Real Estate -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <svg class="project-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                        <a href="https://github.com/amiiin1337/Bordeaux-real-estate-analysis" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        </a>
+            <!-- Project 1 -->
+            <article class="case reveal">
+                <div class="case-head">
+                    <div>
+                        <p class="eyebrow">Tabular ML · DVF open data</p>
+                        <h3>Predicting price per m² in Bordeaux</h3>
+                        <p class="case-lede">
+                            An end-to-end pipeline on 3,923 cleaned 2024 property sales from France's public DVF database:
+                            acquisition with checksums, cleaning, multi-row transaction aggregation, leakage-safe
+                            features, four compared models and a Streamlit results dashboard.
+                        </p>
                     </div>
-                    <h3 class="project-title">Bordeaux Real Estate Analysis</h3>
-                    <p class="project-desc">
-                        End-to-end analysis of 3,923 property transactions in Bordeaux using official French government 
-                        DVF data (2024). Pipeline includes automated download, multi-row transaction deduplication, 
-                        feature engineering (€/m²), outlier filtering, and exploratory data analysis.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Pandas</span>
-                        <span class="tag">Data Cleaning</span>
-                        <span class="tag">EDA</span>
+                    <a class="repo-link" href="https://github.com/mohammedaminerabih/Bordeaux-real-estate-analysis" target="_blank" rel="noopener">
+                        View code
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </div>
+
+                <dl class="stats">
+                    <div class="stat">
+                        <dt>Mean absolute error</dt>
+                        <dd><span class="stat-value">888<small> €/m²</small></span><span class="stat-ctx">Random Forest, 5-fold cross-validation</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>vs. median baseline</dt>
+                        <dd><span class="stat-value">−17<small>%</small></span><span class="stat-ctx">error reduction (1,067 → 888 €/m²)</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>R²</dt>
+                        <dd><span class="stat-value">0.25<small> ± 0.04</small></span><span class="stat-ctx">across the 5 folds</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Transactions</dt>
+                        <dd><span class="stat-value">3,923</span><span class="stat-ctx">Bordeaux, 2024, after cleaning</span></dd>
+                    </div>
+                </dl>
+
+                <div class="case-body">
+                    <div>
+                        <h4>What I did</h4>
+                        <ul class="checks">
+                            <li><strong>Caught and fixed target leakage:</strong> the sale price had slipped into the features (R² &gt; 0.95). I removed it, then restored surface area, which I had wrongly dropped.</li>
+                            <li>Removed every feature derived from the sale date, since it is unknown when a property is listed.</li>
+                            <li>Split before feature engineering; encodings are fitted on training data only, and refitted inside each cross-validation fold.</li>
+                            <li>Replaced an ordinal postal code with one-hot zones and covered the edge cases with regression tests.</li>
+                        </ul>
+                    </div>
+                    <figure class="chart" aria-labelledby="mae-title">
+                        <figcaption>
+                            <span id="mae-title" class="chart-title">Test-set MAE by model</span>
+                            <span class="chart-sub">€/m², lower is better · same 80/20 split, 785 test sales</span>
+                        </figcaption>
+                        <ul class="bars" role="list">
+                            <li class="bar-row" data-tip="Median baseline — MAE 1,013.60 €/m², R² −0.01">
+                                <span class="bar-label">Median baseline</span>
+                                <span class="bar-track"><span class="bar" style="--v:1013.6"></span></span>
+                                <span class="bar-value">1,014</span>
+                            </li>
+                            <li class="bar-row" data-tip="Linear regression — MAE 881.13 €/m², R² 0.19">
+                                <span class="bar-label">Linear regression</span>
+                                <span class="bar-track"><span class="bar" style="--v:881.13"></span></span>
+                                <span class="bar-value">881</span>
+                            </li>
+                            <li class="bar-row" data-tip="Gradient Boosting — MAE 867.33 €/m², R² 0.18">
+                                <span class="bar-label">Gradient Boosting</span>
+                                <span class="bar-track"><span class="bar" style="--v:867.33"></span></span>
+                                <span class="bar-value">867</span>
+                            </li>
+                            <li class="bar-row is-best" data-tip="Random Forest (retained) — MAE 846.80 €/m², R² 0.21">
+                                <span class="bar-label">Random Forest <em>retained</em></span>
+                                <span class="bar-track"><span class="bar" style="--v:846.8"></span></span>
+                                <span class="bar-value">847</span>
+                            </li>
+                        </ul>
+                    </figure>
+                </div>
+
+                <p class="limits">
+                    <strong>Honest limits.</strong> An R² of 0.25 means the model explains only part of the price variation.
+                    Folds are random splits within Bordeaux 2024, not tests on future years or unseen neighbourhoods.
+                    Spatial and temporal hold-outs are the next step.
+                </p>
+
+                <ul class="tags" aria-label="Stack">
+                    <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>unittest</li><li>Jupyter</li>
+                </ul>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="case reveal">
+                <div class="case-head">
+                    <div>
+                        <p class="eyebrow">Retrieval &amp; LLMs · Urban-planning law</p>
+                        <h3>A cited-answer assistant for Bordeaux's planning rules</h3>
+                        <p class="case-lede">
+                            A RAG system over the written regulations of zone UM8 in Bordeaux Métropole's local urban plan,
+                            built in plain Python without LangChain or LlamaIndex. Every answer must cite an article and
+                            PDF page that was actually retrieved. Otherwise the system abstains.
+                        </p>
+                    </div>
+                    <a class="repo-link" href="https://github.com/mohammedaminerabih/RAG" target="_blank" rel="noopener">
+                        View code
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </div>
+
+                <dl class="stats">
+                    <div class="stat">
+                        <dt>Recall@1, hybrid search</dt>
+                        <dd><span class="stat-value">75 → 87.5<small>%</small></span><span class="stat-ctx">dense alone vs. dense + BM25 (RRF), dev set</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Recall@1, frozen test set</dt>
+                        <dd><span class="stat-value">90<small>%</small></span><span class="stat-ctx">dense baseline · MRR 0.95 · 20 answerable questions</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Indexed passages</dt>
+                        <dd><span class="stat-value">130</span><span class="stat-ctx">article-aware chunks from 38 PDF pages</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Automated tests</dt>
+                        <dd><span class="stat-value">136</span><span class="stat-ctx">extraction → retrieval → citations</span></dd>
+                    </div>
+                </dl>
+
+                <ol class="pipeline" aria-label="Pipeline">
+                    <li><span class="step-n">01</span>Official PDF<small>SHA-256 provenance</small></li>
+                    <li><span class="step-n">02</span>Extraction<small>pypdf vs. pdfplumber</small></li>
+                    <li><span class="step-n">03</span>Chunking<small>by legal article</small></li>
+                    <li><span class="step-n">04</span>Hybrid retrieval<small>E5 + FAISS · BM25 · RRF</small></li>
+                    <li><span class="step-n">05</span>Cited answer<small>or abstention</small></li>
+                </ol>
+
+                <div class="case-body case-body--single">
+                    <div>
+                        <h4>What I did</h4>
+                        <ul class="checks">
+                            <li>Compared two PDF extractors page by page and chose per page where one kept height markers the other lost; mapped printed page numbers to physical PDF pages so that citations land on the right page.</li>
+                            <li>Kept separate development and frozen test question sets, including out-of-scope questions, and chose hybrid retrieval on the dev set before touching the test set.</li>
+                            <li>Excluded tables whose row and column structure extraction cannot preserve, and enforced that exclusion with tests.</li>
+                            <li>Fail-closed generation: a scope guard stops questions that depend on maps or annexes, and any unverifiable citation turns the answer into an abstention.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 2: RAG Project (Coming Soon) -->
-                <div class="project-card project-card--soon">
-                    <div class="project-header">
-                        <svg class="project-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                        <span class="project-badge">Coming Soon</span>
-                    </div>
-                    <h3 class="project-title">RAG Pipeline</h3>
-                    <p class="project-desc">
-                        A Retrieval-Augmented Generation pipeline for question answering over domain-specific documents. 
-                        Details and source code will be published once the project is underway.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">LLMs</span>
-                        <span class="tag">RAG</span>
-                        <span class="tag">NLP</span>
-                    </div>
-                </div>
+                <p class="limits">
+                    <strong>Status.</strong> Phases 0–8 are complete. Next: a manual audit of answer faithfulness, then a tested
+                    FastAPI service in Docker. Evaluation sets are small (8 and 20 answerable questions), so one question
+                    moves Recall by 12.5 and 5 points respectively.
+                </p>
 
+                <ul class="tags" aria-label="Stack">
+                    <li>Python</li><li>sentence-transformers</li><li>multilingual-e5-small</li><li>FAISS</li><li>BM25</li><li>pytest</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- Findings -->
+    <section class="section section-alt" id="findings">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Exploratory analysis</p>
+                <h2>What the Bordeaux data shows</h2>
+                <p class="section-intro">3,923 house and apartment sales from 2024 DVF records, after cleaning and outlier filtering.</p>
+            </header>
+
+            <dl class="mini-stats reveal">
+                <div><dt>Median price</dt><dd>4,302 €/m²</dd></div>
+                <div><dt>Middle 50% of sales</dt><dd>3,553–5,217 €/m²</dd></div>
+                <div><dt>Median, houses</dt><dd>4,913 €/m²</dd></div>
+                <div><dt>Median, apartments</dt><dd>4,191 €/m²</dd></div>
+            </dl>
+
+            <div class="gallery">
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="images/price_distribution.png" aria-label="Enlarge: price distribution">
+                        <img src="images/price_distribution.png" alt="Histogram of price per square metre in Bordeaux, right-skewed" loading="lazy">
+                    </button>
+                    <figcaption><strong>Right-skewed prices.</strong> Most sales sit between 3,500 and 5,200 €/m², with a long tail of premium properties.</figcaption>
+                </figure>
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="images/price_by_property_type.png" aria-label="Enlarge: houses vs apartments">
+                        <img src="images/price_by_property_type.png" alt="Box plots of price per square metre for houses and apartments" loading="lazy">
+                    </button>
+                    <figcaption><strong>Houses vs. apartments.</strong> Houses have a higher median per m², but the two distributions overlap widely.</figcaption>
+                </figure>
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="images/price_by_top10_postal_codes.png" aria-label="Enlarge: price by postal code">
+                        <img src="images/price_by_top10_postal_codes.png" alt="Bar chart of average price per square metre for Bordeaux's five postal codes" loading="lazy">
+                    </button>
+                    <figcaption><strong>Location matters.</strong> 33000, the historic centre, leads at about 4,800 €/m² on average. The other postal codes sit near 4,100–4,300.</figcaption>
+                </figure>
+                <figure class="shot reveal">
+                    <button class="shot-img" data-full="images/correlation_heatmap.png" aria-label="Enlarge: correlation heatmap">
+                        <img src="images/correlation_heatmap.png" alt="Correlation heatmap of price per square metre, surface, rooms, coordinates and sale value" loading="lazy">
+                    </button>
+                    <figcaption><strong>Size barely predicts unit price.</strong> Price per m² is almost uncorrelated with surface, so location and quality drive it instead.</figcaption>
+                </figure>
             </div>
         </div>
     </section>
 
-    <!-- Analysis Results -->
-    <section class="section" id="results">
+    <!-- Education -->
+    <section class="section" id="education">
         <div class="container">
-            <h2 class="section-title">Analysis Results</h2>
-            <p class="results-intro">
-                Key findings from the Bordeaux Real Estate Analysis — 3,923 cleaned transactions from the 2024 DVF open dataset.
-            </p>
-
-            <!-- Key metrics -->
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <span class="metric-value">3,923</span>
-                    <span class="metric-label">Clean Transactions</span>
-                </div>
-                <div class="metric-card">
-                    <span class="metric-value">~4,300</span>
-                    <span class="metric-label">Median €/m²</span>
-                </div>
-                <div class="metric-card">
-                    <span class="metric-value">0.15</span>
-                    <span class="metric-label">Price–Surface Correlation</span>
-                </div>
-                <div class="metric-card">
-                    <span class="metric-value">506–12,453</span>
-                    <span class="metric-label">€/m² Range</span>
-                </div>
-            </div>
-
-            <!-- Charts grid -->
-            <div class="charts-grid">
-                <div class="chart-card">
-                    <img src="images/price_distribution.png" alt="Distribution of price per square meter in Bordeaux" loading="lazy">
-                    <div class="chart-caption">
-                        <h4>Price Distribution</h4>
-                        <p>Right-skewed distribution centered around 3,000–5,500 €/m². The long tail reflects luxury properties in central Bordeaux.</p>
+            <header class="section-head">
+                <p class="eyebrow">University of Bordeaux</p>
+                <h2>Education</h2>
+            </header>
+            <ol class="timeline">
+                <li class="reveal">
+                    <span class="when">2026 — present</span>
+                    <div>
+                        <h3>Master 2 Computer Science, Artificial Intelligence track</h3>
+                        <p>Reinforcement learning, advanced neural architectures, deep learning for computer vision, explainable AI, knowledge representation, AI ethics.</p>
                     </div>
-                </div>
-                <div class="chart-card">
-                    <img src="images/price_by_property_type.png" alt="Price comparison between houses and apartments" loading="lazy">
-                    <div class="chart-caption">
-                        <h4>Houses vs Apartments</h4>
-                        <p>Houses show a slightly higher median price per m² than apartments, with significant overlap between both distributions.</p>
+                </li>
+                <li class="reveal">
+                    <span class="when">2025 — 2026</span>
+                    <div>
+                        <h3>Master 1 Computer Science</h3>
+                        <p><span class="highlight">Machine Learning &amp; Deep Learning: 197/200, ranked 1st of 33.</span> Data analysis, classification and indexing, knowledge and reasoning, team programming project.</p>
                     </div>
-                </div>
-                <div class="chart-card">
-                    <img src="images/price_by_top10_postal_codes.png" alt="Top 10 postal codes by average price per square meter" loading="lazy">
-                    <div class="chart-caption">
-                        <h4>Top Postal Codes</h4>
-                        <p>The 33000 area (historic center) commands the highest prices. Location dominates pricing more than property size.</p>
+                </li>
+                <li class="reveal">
+                    <span class="when">2022 — 2025</span>
+                    <div>
+                        <h3>Bachelor's degree (Licence) in Computer Science</h3>
+                        <p>Advanced algorithms, complexity, systems programming, software engineering, probability and statistics.</p>
                     </div>
-                </div>
-                <div class="chart-card">
-                    <img src="images/correlation_heatmap.png" alt="Correlation heatmap of key numerical variables" loading="lazy">
-                    <div class="chart-caption">
-                        <h4>Correlation Matrix</h4>
-                        <p>Weak linear correlation (r ≈ 0.15) between total price and surface area — confirming that unit price depends heavily on location and quality.</p>
-                    </div>
-                </div>
-            </div>
+                </li>
+            </ol>
         </div>
     </section>
 
     <!-- Skills -->
     <section class="section section-alt" id="skills">
         <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <h3 class="skill-group-title">Languages & Tools</h3>
-                    <ul class="skill-list">
-                        <li>Python</li>
-                        <li>SQL</li>
-                        <li>Git</li>
-                        <li>PostgreSQL</li>
-                    </ul>
+            <header class="section-head">
+                <p class="eyebrow">Toolbox</p>
+                <h2>Skills</h2>
+            </header>
+            <div class="skills">
+                <div class="skill reveal">
+                    <h3>Machine Learning</h3>
+                    <p>scikit-learn, feature engineering, cross-validation, leakage prevention, error analysis. Metrics: MAE, RMSE, R², Recall@k, MRR.</p>
                 </div>
-                <div class="skill-group">
-                    <h3 class="skill-group-title">Data & ML</h3>
-                    <ul class="skill-list">
-                        <li>Pandas</li>
-                        <li>scikit-learn</li>
-                        <li>Machine Learning</li>
-                        <li>Deep Learning fundamentals</li>
-                    </ul>
+                <div class="skill reveal">
+                    <h3>Retrieval &amp; LLMs</h3>
+                    <p>RAG pipelines, sentence embeddings, FAISS, BM25, rank fusion, citation validation.</p>
                 </div>
-                <div class="skill-group">
-                    <h3 class="skill-group-title">AI & NLP</h3>
-                    <ul class="skill-list">
-                        <li>NLP / LLM basics</li>
-                        <li>RAG pipelines</li>
-                    </ul>
+                <div class="skill reveal">
+                    <h3>Deep Learning <span class="muted">(coursework)</span></h3>
+                    <p>PyTorch, CNNs, Transformers, explainability (Grad-CAM).</p>
+                </div>
+                <div class="skill reveal">
+                    <h3>Engineering</h3>
+                    <p>Python, SQL, C, C++, pandas, NumPy, Streamlit, Jupyter, Git/GitHub, Linux, automated testing.</p>
                 </div>
             </div>
+            <p class="langs reveal"><strong>Languages:</strong> French (fluent) · English (professional) · Arabic (native)</p>
         </div>
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <p class="contact-text">Feel free to reach out — I'm always open to discussing projects, opportunities, or ideas.</p>
-            <div class="contact-links">
-                <a href="mailto:mohammed.amine.rabih@outlook.com" class="contact-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    Email
-                </a>
-                <a href="https://github.com/mohammedaminerabih" target="_blank" rel="noopener" class="contact-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/mohammed-amine-rabih-aa502623b/" target="_blank" rel="noopener" class="contact-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    LinkedIn
-                </a>
+    <section class="section contact" id="contact">
+        <div class="container contact-inner reveal">
+            <h2>Let's talk about your team's data.</h2>
+            <p>I'm looking for a 6-month end-of-studies internship in Data Science or Machine Learning, starting March 2027.</p>
+            <div class="hero-cta">
+                <a href="mailto:mohammed.amine.rabih@outlook.com" class="btn">mohammed.amine.rabih@outlook.com</a>
+                <a href="cv.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Mohammed Amine Rabih</p>
-        </div>
-    </footer>
+</main>
 
-    <script src="js/main.js"></script>
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© 2026 Mohammed Amine Rabih</span>
+        <span>
+            <a href="https://github.com/mohammedaminerabih" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/mohammed-amine-rabih-aa502623b/" target="_blank" rel="noopener">LinkedIn</a>
+        </span>
+    </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+    <img src="" alt="">
+    <button class="lightbox-close" aria-label="Close">×</button>
+</dialog>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+
+<script src="js/main.js"></script>
 </body>
 </html>
