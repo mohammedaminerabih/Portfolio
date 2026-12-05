@@ -337,7 +337,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Pipeline ---------- */
 .pipeline {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px;
     margin-bottom: 36px;
     counter-reset: step;
 }
@@ -479,7 +479,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     .stat:nth-child(2) { border-right: 0; }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     .case-body { grid-template-columns: 1fr; gap: 32px; }
-    .pipeline { grid-template-columns: 1fr; }
+    .pipeline { grid-auto-flow: row; grid-template-columns: 1fr; }
     .pipeline li:not(:last-child)::after { right: auto; left: 22px; top: auto; bottom: -9px; transform: rotate(135deg); }
     .mini-stats { grid-template-columns: repeat(2, 1fr); }
 }

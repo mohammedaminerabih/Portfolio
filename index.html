@@ -73,7 +73,7 @@
             <dl class="hero-facts" aria-label="At a glance">
                 <div class="fact">
                     <dt>Machine &amp; Deep Learning, M1</dt>
-                    <dd><span class="num">197/200</span><span class="fact-note">1st of 33 students</span></dd>
+                    <dd><span class="num">197/200</span><span class="fact-note">1st of 33 in the course</span></dd>
                 </div>
                 <div class="fact">
                     <dt>End-to-end projects</dt>
@@ -81,11 +81,11 @@
                 </div>
                 <div class="fact">
                     <dt>Automated tests (RAG project)</dt>
-                    <dd><span class="num">136</span><span class="fact-note">all passing</span></dd>
+                    <dd><span class="num">171</span><span class="fact-note">all passing</span></dd>
                 </div>
                 <div class="fact">
                     <dt>Based in</dt>
-                    <dd><span class="num num-text">Bordeaux</span><span class="fact-note">mobile anywhere in France</span></dd>
+                    <dd><span class="num num-text">Bordeaux</span><span class="fact-note">mobile in France and Morocco</span></dd>
                 </div>
             </dl>
         </div>
@@ -195,7 +195,8 @@
                         <h3>A cited-answer assistant for Bordeaux's planning rules</h3>
                         <p class="case-lede">
                             A RAG system over the written regulations of zone UM8 in Bordeaux Métropole's local urban plan,
-                            built in plain Python without LangChain or LlamaIndex. Every answer must cite an article and
+                            built in plain Python without LangChain or LlamaIndex and served by a FastAPI REST API. Answers
+                            come from an open-weight LLM (Qwen3 8B) running locally, and every answer must cite an article and
                             PDF page that was actually retrieved. Otherwise the system abstains.
                         </p>
                     </div>
@@ -212,15 +213,15 @@
                     </div>
                     <div class="stat">
                         <dt>Recall@1, frozen test set</dt>
-                        <dd><span class="stat-value">90<small>%</small></span><span class="stat-ctx">dense baseline · MRR 0.95 · 20 answerable questions</span></dd>
+                        <dd><span class="stat-value">95<small>%</small></span><span class="stat-ctx">hybrid, measured once · 19 of 20 questions · MRR 0.975</span></dd>
                     </div>
                     <div class="stat">
-                        <dt>Indexed passages</dt>
-                        <dd><span class="stat-value">130</span><span class="stat-ctx">article-aware chunks from 38 PDF pages</span></dd>
+                        <dt>Answers graded correct</dt>
+                        <dd><span class="stat-value">18/19</span><span class="stat-ctx">manual review, frozen test set · 1 partial, 0 wrong</span></dd>
                     </div>
                     <div class="stat">
                         <dt>Automated tests</dt>
-                        <dd><span class="stat-value">136</span><span class="stat-ctx">extraction → retrieval → citations</span></dd>
+                        <dd><span class="stat-value">171</span><span class="stat-ctx">extraction → retrieval → citations → API</span></dd>
                     </div>
                 </dl>
 
@@ -229,7 +230,8 @@
                     <li><span class="step-n">02</span>Extraction<small>pypdf vs. pdfplumber</small></li>
                     <li><span class="step-n">03</span>Chunking<small>by legal article</small></li>
                     <li><span class="step-n">04</span>Hybrid retrieval<small>E5 + FAISS · BM25 · RRF</small></li>
-                    <li><span class="step-n">05</span>Cited answer<small>or abstention</small></li>
+                    <li><span class="step-n">05</span>Local LLM<small>Qwen3 8B via Ollama</small></li>
+                    <li><span class="step-n">06</span>Cited answer<small>or abstention · FastAPI</small></li>
                 </ol>
 
                 <div class="case-body case-body--single">
@@ -240,18 +242,19 @@
                             <li>Kept separate development and frozen test question sets, including out-of-scope questions, and chose hybrid retrieval on the dev set before touching the test set.</li>
                             <li>Excluded tables whose row and column structure extraction cannot preserve, and enforced that exclusion with tests.</li>
                             <li>Fail-closed generation: a scope guard stops questions that depend on maps or annexes, and any unverifiable citation turns the answer into an abstention.</li>
+                            <li>Audited answer faithfulness by hand: automatic metrics said 100%, yet one answer applied the wrong case of an article. I tuned the prompt and the model's reasoning on the dev set only (6 → 7 correct answers of 8, 1 → 0 wrong), then ran the frozen test set once.</li>
                         </ul>
                     </div>
                 </div>
 
                 <p class="limits">
-                    <strong>Status.</strong> Phases 0–8 are complete. Next: a manual audit of answer faithfulness, then a tested
-                    FastAPI service in Docker. Evaluation sets are small (8 and 20 answerable questions), so one question
-                    moves Recall by 12.5 and 5 points respectively.
+                    <strong>Status and limits.</strong> Retrieval, generation, the faithfulness audit and the FastAPI service are
+                    done; the Docker image is in progress. Evaluation sets are small (8 and 20 answerable questions), so one
+                    question moves a score by 12.5 and 5 points, and answers were graded by me, not by a legal expert.
                 </p>
 
                 <ul class="tags" aria-label="Stack">
-                    <li>Python</li><li>sentence-transformers</li><li>multilingual-e5-small</li><li>FAISS</li><li>BM25</li><li>pytest</li>
+                    <li>Python</li><li>sentence-transformers</li><li>multilingual-e5-small</li><li>FAISS</li><li>BM25</li><li>Ollama · Qwen3</li><li>FastAPI</li><li>pytest</li>
                 </ul>
             </article>
         </div>
@@ -306,7 +309,7 @@
     <section class="section" id="education">
         <div class="container">
             <header class="section-head">
-                <p class="eyebrow">University of Bordeaux</p>
+                <p class="eyebrow">Bordeaux · La Rochelle</p>
                 <h2>Education</h2>
             </header>
             <ol class="timeline">
@@ -321,14 +324,21 @@
                     <span class="when">2025 — 2026</span>
                     <div>
                         <h3>Master 1 Computer Science</h3>
-                        <p><span class="highlight">Machine Learning &amp; Deep Learning: 197/200, ranked 1st of 33.</span> Data analysis, classification and indexing, knowledge and reasoning, team programming project.</p>
+                        <p><span class="highlight">Machine Learning &amp; Deep Learning: 197/200, ranked 1st of 33 in the course.</span> Data analysis, classification and indexing, knowledge and reasoning, team programming project.</p>
                     </div>
                 </li>
                 <li class="reveal">
-                    <span class="when">2022 — 2025</span>
+                    <span class="when">2023 — 2025</span>
                     <div>
-                        <h3>Bachelor's degree (Licence) in Computer Science</h3>
-                        <p>Advanced algorithms, complexity, systems programming, software engineering, probability and statistics.</p>
+                        <h3>Bachelor's degree (Licence) in Computer Science, Years 2–3 · University of Bordeaux</h3>
+                        <p>Advanced algorithms, complexity, systems programming, probability and statistics.</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="when">2021 — 2023</span>
+                    <div>
+                        <h3>Bachelor's degree (Licence) in Computer Science, Years 1–2 · University of La Rochelle</h3>
+                        <p>Python and C programming, web programming, algorithms and data structures, software engineering, mathematics, cross-disciplinary project.</p>
                     </div>
                 </li>
             </ol>
@@ -349,7 +359,7 @@
                 </div>
                 <div class="skill reveal">
                     <h3>Retrieval &amp; LLMs</h3>
-                    <p>RAG pipelines, sentence embeddings, FAISS, BM25, rank fusion, citation validation.</p>
+                    <p>RAG pipelines, sentence embeddings, FAISS, BM25, rank fusion, citation validation, local LLMs (Ollama), answer-faithfulness evaluation.</p>
                 </div>
                 <div class="skill reveal">
                     <h3>Deep Learning <span class="muted">(coursework)</span></h3>
@@ -357,10 +367,10 @@
                 </div>
                 <div class="skill reveal">
                     <h3>Engineering</h3>
-                    <p>Python, SQL, C, C++, pandas, NumPy, Streamlit, Jupyter, Git/GitHub, Linux, automated testing.</p>
+                    <p>Python, SQL, C, FastAPI, pandas, NumPy, Streamlit, Jupyter, Git/GitHub, Linux, pytest, Ruff.</p>
                 </div>
             </div>
-            <p class="langs reveal"><strong>Languages:</strong> French (fluent) · English (professional) · Arabic (native)</p>
+            <p class="langs reveal"><strong>Languages:</strong> French (fluent) · English (fluent) · Arabic (native)</p>
         </div>
     </section>
 
