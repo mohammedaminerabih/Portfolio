@@ -106,9 +106,10 @@
                         <p class="eyebrow">Tabular ML · DVF open data</p>
                         <h3>Predicting price per m² in Bordeaux</h3>
                         <p class="case-lede">
-                            An end-to-end pipeline on 3,923 cleaned 2024 property sales from France's public DVF database:
-                            acquisition with checksums, cleaning, multi-row transaction aggregation, leakage-safe
-                            features, four compared models and a Streamlit results dashboard.
+                            An end-to-end pipeline on France's public DVF property records: models chosen on 3,723
+                            Bordeaux sales from 2024, then tested once on 4,524 sales from 2025. Acquisition with
+                            checksums, correct counting of multi-row sales, leakage-safe features, four compared models
+                            and a Streamlit results dashboard.
                         </p>
                     </div>
                     <a class="repo-link" href="https://github.com/mohammedaminerabih/Bordeaux-real-estate-analysis" target="_blank" rel="noopener">
@@ -120,19 +121,19 @@
                 <dl class="stats">
                     <div class="stat">
                         <dt>Mean absolute error</dt>
-                        <dd><span class="stat-value">888<small> €/m²</small></span><span class="stat-ctx">Random Forest, 5-fold cross-validation</span></dd>
+                        <dd><span class="stat-value">846<small> €/m²</small></span><span class="stat-ctx">Random Forest, on 2025 sales</span></dd>
                     </div>
                     <div class="stat">
                         <dt>vs. median baseline</dt>
-                        <dd><span class="stat-value">−17<small>%</small></span><span class="stat-ctx">error reduction (1,067 → 888 €/m²)</span></dd>
+                        <dd><span class="stat-value">−18<small>%</small></span><span class="stat-ctx">error reduction (1,029 → 846 €/m²)</span></dd>
                     </div>
                     <div class="stat">
                         <dt>R²</dt>
-                        <dd><span class="stat-value">0.25<small> ± 0.04</small></span><span class="stat-ctx">across the 5 folds</span></dd>
+                        <dd><span class="stat-value">0.29</span><span class="stat-ctx">on 2025 · 0.28 ± 0.03 in 2024 cross-validation</span></dd>
                     </div>
                     <div class="stat">
                         <dt>Transactions</dt>
-                        <dd><span class="stat-value">3,923</span><span class="stat-ctx">Bordeaux, 2024, after cleaning</span></dd>
+                        <dd><span class="stat-value">3,723</span><span class="stat-ctx">2024 sales for training · 4,524 from 2025 for the test</span></dd>
                     </div>
                 </dl>
 
@@ -142,48 +143,48 @@
                         <ul class="checks">
                             <li><strong>Caught and fixed target leakage:</strong> the sale price had slipped into the features (R² &gt; 0.95). I removed it, then restored surface area, which I had wrongly dropped.</li>
                             <li>Removed every feature derived from the sale date, since it is unknown when a property is listed.</li>
-                            <li>Split before feature engineering; encodings are fitted on training data only, and refitted inside each cross-validation fold.</li>
-                            <li>Replaced an ordinal postal code with one-hot zones and covered the edge cases with regression tests.</li>
+                            <li><strong>Audited my own evaluation:</strong> with a random split, 41% of test sales had a sale from the same building in training. Models are now compared by cross-validation grouped by building on 2024, then tested once on 2025.</li>
+                            <li>Fixed how multi-row sales are counted (DVF writes one row per home and per land use, which had doubled some surfaces) and replaced 38 engineered features with 8 simple ones, computed row by row.</li>
                         </ul>
                     </div>
                     <figure class="chart" aria-labelledby="mae-title">
                         <figcaption>
                             <span id="mae-title" class="chart-title">Test-set MAE by model</span>
-                            <span class="chart-sub">€/m², lower is better · same 80/20 split, 785 test sales</span>
+                            <span class="chart-sub">€/m², lower is better · trained on 2024, tested on 4,524 sales from 2025</span>
                         </figcaption>
                         <ul class="bars" role="list">
-                            <li class="bar-row" data-tip="Median baseline — MAE 1,013.60 €/m², R² −0.01">
+                            <li class="bar-row" data-tip="Median baseline — MAE 1,029.00 €/m², R² 0.00">
                                 <span class="bar-label">Median baseline</span>
-                                <span class="bar-track"><span class="bar" style="--v:1013.6"></span></span>
-                                <span class="bar-value">1,014</span>
+                                <span class="bar-track"><span class="bar" style="--v:1029"></span></span>
+                                <span class="bar-value">1,029</span>
                             </li>
-                            <li class="bar-row" data-tip="Linear regression — MAE 881.13 €/m², R² 0.19">
+                            <li class="bar-row" data-tip="Linear regression — MAE 920.87 €/m², R² 0.16">
                                 <span class="bar-label">Linear regression</span>
-                                <span class="bar-track"><span class="bar" style="--v:881.13"></span></span>
-                                <span class="bar-value">881</span>
+                                <span class="bar-track"><span class="bar" style="--v:920.87"></span></span>
+                                <span class="bar-value">921</span>
                             </li>
-                            <li class="bar-row" data-tip="Gradient Boosting — MAE 867.33 €/m², R² 0.18">
+                            <li class="bar-row" data-tip="Gradient Boosting — MAE 862.25 €/m², R² 0.26">
                                 <span class="bar-label">Gradient Boosting</span>
-                                <span class="bar-track"><span class="bar" style="--v:867.33"></span></span>
-                                <span class="bar-value">867</span>
+                                <span class="bar-track"><span class="bar" style="--v:862.25"></span></span>
+                                <span class="bar-value">862</span>
                             </li>
-                            <li class="bar-row is-best" data-tip="Random Forest (retained) — MAE 846.80 €/m², R² 0.21">
+                            <li class="bar-row is-best" data-tip="Random Forest (retained) — MAE 845.67 €/m², R² 0.29">
                                 <span class="bar-label">Random Forest <em>retained</em></span>
-                                <span class="bar-track"><span class="bar" style="--v:846.8"></span></span>
-                                <span class="bar-value">847</span>
+                                <span class="bar-track"><span class="bar" style="--v:845.67"></span></span>
+                                <span class="bar-value">846</span>
                             </li>
                         </ul>
                     </figure>
                 </div>
 
                 <p class="limits">
-                    <strong>Honest limits.</strong> An R² of 0.25 means the model explains only part of the price variation.
-                    Folds are random splits within Bordeaux 2024, not tests on future years or unseen neighbourhoods.
-                    Spatial and temporal hold-outs are the next step.
+                    <strong>Honest limits.</strong> An R² of 0.29 means the model explains under a third of the price variation:
+                    condition, floor and view are not in DVF. Predictions pull towards the middle: the cheapest fifth of homes is
+                    over-estimated by about 1,180 €/m², the dearest fifth under-estimated by about 1,410. The test covers a single following year.
                 </p>
 
                 <ul class="tags" aria-label="Stack">
-                    <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>unittest</li><li>Jupyter</li>
+                    <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>pytest</li><li>Jupyter</li>
                 </ul>
             </article>
 
@@ -266,14 +267,14 @@
             <header class="section-head">
                 <p class="eyebrow">Exploratory analysis</p>
                 <h2>What the Bordeaux data shows</h2>
-                <p class="section-intro">3,923 house and apartment sales from 2024 DVF records, after cleaning and outlier filtering.</p>
+                <p class="section-intro">3,723 sales of a single house or apartment in 2024 (DVF), after cleaning and outlier filtering.</p>
             </header>
 
             <dl class="mini-stats reveal">
-                <div><dt>Median price</dt><dd>4,302 €/m²</dd></div>
-                <div><dt>Middle 50% of sales</dt><dd>3,553–5,217 €/m²</dd></div>
-                <div><dt>Median, houses</dt><dd>4,913 €/m²</dd></div>
-                <div><dt>Median, apartments</dt><dd>4,191 €/m²</dd></div>
+                <div><dt>Median price</dt><dd>4,351 €/m²</dd></div>
+                <div><dt>Middle 50% of sales</dt><dd>3,611–5,250 €/m²</dd></div>
+                <div><dt>Median, houses</dt><dd>4,960 €/m²</dd></div>
+                <div><dt>Median, apartments</dt><dd>4,222 €/m²</dd></div>
             </dl>
 
             <div class="gallery">
@@ -281,7 +282,7 @@
                     <button class="shot-img" data-full="images/price_distribution.png" aria-label="Enlarge: price distribution">
                         <img src="images/price_distribution.png" alt="Histogram of price per square metre in Bordeaux, right-skewed" loading="lazy">
                     </button>
-                    <figcaption><strong>Right-skewed prices.</strong> Most sales sit between 3,500 and 5,200 €/m², with a long tail of premium properties.</figcaption>
+                    <figcaption><strong>Right-skewed prices.</strong> Most sales sit between 3,600 and 5,250 €/m², with a long tail of premium properties.</figcaption>
                 </figure>
                 <figure class="shot reveal">
                     <button class="shot-img" data-full="images/price_by_property_type.png" aria-label="Enlarge: houses vs apartments">
@@ -290,14 +291,14 @@
                     <figcaption><strong>Houses vs. apartments.</strong> Houses have a higher median per m², but the two distributions overlap widely.</figcaption>
                 </figure>
                 <figure class="shot reveal">
-                    <button class="shot-img" data-full="images/price_by_top10_postal_codes.png" aria-label="Enlarge: price by postal code">
-                        <img src="images/price_by_top10_postal_codes.png" alt="Bar chart of average price per square metre for Bordeaux's five postal codes" loading="lazy">
+                    <button class="shot-img" data-full="images/price_by_postal_code.png" aria-label="Enlarge: price by postal code">
+                        <img src="images/price_by_postal_code.png" alt="Bar chart of the median price per square metre for Bordeaux's five postal codes" loading="lazy">
                     </button>
-                    <figcaption><strong>Location matters.</strong> 33000, the historic centre, leads at about 4,800 €/m² on average. The other postal codes sit near 4,100–4,300.</figcaption>
+                    <figcaption><strong>Location matters.</strong> 33000, the historic centre, leads with a median of about 4,730 €/m². The other postal codes sit between about 3,980 and 4,140.</figcaption>
                 </figure>
                 <figure class="shot reveal">
                     <button class="shot-img" data-full="images/correlation_heatmap.png" aria-label="Enlarge: correlation heatmap">
-                        <img src="images/correlation_heatmap.png" alt="Correlation heatmap of price per square metre, surface, rooms, coordinates and sale value" loading="lazy">
+                        <img src="images/correlation_heatmap.png" alt="Correlation heatmap of price per square metre, surface, rooms, land area and coordinates" loading="lazy">
                     </button>
                     <figcaption><strong>Size barely predicts unit price.</strong> Price per m² is almost uncorrelated with surface, so location and quality drive it instead.</figcaption>
                 </figure>

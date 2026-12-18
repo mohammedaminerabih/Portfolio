@@ -106,9 +106,10 @@
                         <p class="eyebrow">ML tabulaire · Données ouvertes DVF</p>
                         <h3>Prédire le prix au m² à Bordeaux</h3>
                         <p class="case-lede">
-                            Un pipeline de bout en bout sur 3&nbsp;923 ventes de 2024 issues de la base publique DVF, après nettoyage :
-                            acquisition avec contrôle d'intégrité, nettoyage, agrégation des transactions multi-lignes,
-                            variables sans fuite, comparaison de quatre modèles et tableau de bord Streamlit.
+                            Un pipeline de bout en bout sur la base publique DVF : modèles choisis sur 3&nbsp;723 ventes
+                            bordelaises de 2024, puis testés une seule fois sur 4&nbsp;524 ventes de 2025. Acquisition avec
+                            contrôle d'intégrité, comptage correct des ventes multi-lignes, variables sans fuite,
+                            comparaison de quatre modèles et tableau de bord Streamlit.
                         </p>
                     </div>
                     <a class="repo-link" href="https://github.com/mohammedaminerabih/Bordeaux-real-estate-analysis" target="_blank" rel="noopener">
@@ -120,19 +121,19 @@
                 <dl class="stats">
                     <div class="stat">
                         <dt>Erreur absolue moyenne</dt>
-                        <dd><span class="stat-value">888<small> €/m²</small></span><span class="stat-ctx">Random Forest, validation croisée 5 plis</span></dd>
+                        <dd><span class="stat-value">846<small> €/m²</small></span><span class="stat-ctx">Random Forest, sur les ventes de 2025</span></dd>
                     </div>
                     <div class="stat">
                         <dt>vs. baseline médiane</dt>
-                        <dd><span class="stat-value">−17<small>&nbsp;%</small></span><span class="stat-ctx">d'erreur en moins (1&nbsp;067 → 888 €/m²)</span></dd>
+                        <dd><span class="stat-value">−18<small>&nbsp;%</small></span><span class="stat-ctx">d'erreur en moins (1&nbsp;029 → 846 €/m²)</span></dd>
                     </div>
                     <div class="stat">
                         <dt>R²</dt>
-                        <dd><span class="stat-value">0,25<small> ± 0,04</small></span><span class="stat-ctx">sur les 5 plis</span></dd>
+                        <dd><span class="stat-value">0,29</span><span class="stat-ctx">sur 2025 · 0,28 ± 0,03 en validation croisée sur 2024</span></dd>
                     </div>
                     <div class="stat">
                         <dt>Transactions</dt>
-                        <dd><span class="stat-value">3&nbsp;923</span><span class="stat-ctx">Bordeaux, 2024, après nettoyage</span></dd>
+                        <dd><span class="stat-value">3&nbsp;723</span><span class="stat-ctx">ventes de 2024 pour l'entraînement · 4&nbsp;524 de 2025 pour le test</span></dd>
                     </div>
                 </dl>
 
@@ -142,48 +143,48 @@
                         <ul class="checks">
                             <li><strong>Détecté et corrigé une fuite de données :</strong> le prix de vente s'était glissé parmi les variables (R² &gt; 0,95). Je l'ai retiré, puis j'ai réintégré la surface, que j'avais exclue à tort.</li>
                             <li>Retiré toutes les variables issues de la date de vente, inconnue au moment de l'annonce.</li>
-                            <li>Découpage avant le feature engineering : encodages appris sur l'entraînement uniquement, et réappris dans chaque pli de validation croisée.</li>
-                            <li>Remplacé un code postal ordinal par des zones one-hot, avec des tests de régression sur les cas limites.</li>
+                            <li><strong>Audité ma propre évaluation :</strong> avec un découpage aléatoire, 41&nbsp;% des ventes de test avaient une vente du même immeuble dans l'entraînement. Les modèles sont maintenant comparés par validation croisée groupée par immeuble sur 2024, puis testés une seule fois sur 2025.</li>
+                            <li>Corrigé le comptage des ventes multi-lignes (DVF écrit une ligne par logement et par usage du terrain, ce qui doublait certaines surfaces) et remplacé 38 variables construites par 8 variables simples, calculées ligne par ligne.</li>
                         </ul>
                     </div>
                     <figure class="chart" aria-labelledby="mae-title">
                         <figcaption>
                             <span id="mae-title" class="chart-title">MAE sur le jeu de test, par modèle</span>
-                            <span class="chart-sub">€/m², plus bas = meilleur · même découpage 80/20, 785 ventes de test</span>
+                            <span class="chart-sub">€/m², plus bas = meilleur · entraînés sur 2024, testés sur 4&nbsp;524 ventes de 2025</span>
                         </figcaption>
                         <ul class="bars" role="list">
-                            <li class="bar-row" data-tip="Baseline médiane — MAE 1 013,60 €/m², R² −0,01">
+                            <li class="bar-row" data-tip="Baseline médiane — MAE 1 029,00 €/m², R² 0,00">
                                 <span class="bar-label">Baseline médiane</span>
-                                <span class="bar-track"><span class="bar" style="--v:1013.6"></span></span>
-                                <span class="bar-value">1&nbsp;014</span>
+                                <span class="bar-track"><span class="bar" style="--v:1029"></span></span>
+                                <span class="bar-value">1&nbsp;029</span>
                             </li>
-                            <li class="bar-row" data-tip="Régression linéaire — MAE 881,13 €/m², R² 0,19">
+                            <li class="bar-row" data-tip="Régression linéaire — MAE 920,87 €/m², R² 0,16">
                                 <span class="bar-label">Régression linéaire</span>
-                                <span class="bar-track"><span class="bar" style="--v:881.13"></span></span>
-                                <span class="bar-value">881</span>
+                                <span class="bar-track"><span class="bar" style="--v:920.87"></span></span>
+                                <span class="bar-value">921</span>
                             </li>
-                            <li class="bar-row" data-tip="Gradient Boosting — MAE 867,33 €/m², R² 0,18">
+                            <li class="bar-row" data-tip="Gradient Boosting — MAE 862,25 €/m², R² 0,26">
                                 <span class="bar-label">Gradient Boosting</span>
-                                <span class="bar-track"><span class="bar" style="--v:867.33"></span></span>
-                                <span class="bar-value">867</span>
+                                <span class="bar-track"><span class="bar" style="--v:862.25"></span></span>
+                                <span class="bar-value">862</span>
                             </li>
-                            <li class="bar-row is-best" data-tip="Random Forest (retenu) — MAE 846,80 €/m², R² 0,21">
+                            <li class="bar-row is-best" data-tip="Random Forest (retenu) — MAE 845,67 €/m², R² 0,29">
                                 <span class="bar-label">Random Forest <em>retenu</em></span>
-                                <span class="bar-track"><span class="bar" style="--v:846.8"></span></span>
-                                <span class="bar-value">847</span>
+                                <span class="bar-track"><span class="bar" style="--v:845.67"></span></span>
+                                <span class="bar-value">846</span>
                             </li>
                         </ul>
                     </figure>
                 </div>
 
                 <p class="limits">
-                    <strong>Limites assumées.</strong> Un R² de 0,25 signifie que le modèle n'explique qu'une partie des variations de prix.
-                    Les plis sont des découpages aléatoires au sein de Bordeaux 2024, pas des tests sur des années futures ou des quartiers non vus.
-                    Les validations spatiale et temporelle sont la prochaine étape.
+                    <strong>Limites assumées.</strong> Un R² de 0,29 signifie que le modèle explique moins d'un tiers des variations de prix :
+                    l'état, l'étage et la vue ne figurent pas dans DVF. Les prédictions tirent vers le milieu : le cinquième des biens les moins
+                    chers est surestimé d'environ 1&nbsp;180 €/m², le cinquième le plus cher sous-estimé d'environ 1&nbsp;410. Le test porte sur une seule année.
                 </p>
 
                 <ul class="tags" aria-label="Technologies">
-                    <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>unittest</li><li>Jupyter</li>
+                    <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>pytest</li><li>Jupyter</li>
                 </ul>
             </article>
 
@@ -266,14 +267,14 @@
             <header class="section-head">
                 <p class="eyebrow">Analyse exploratoire</p>
                 <h2>Ce que montrent les données de Bordeaux</h2>
-                <p class="section-intro">3&nbsp;923 ventes de maisons et d'appartements en 2024 (DVF), après nettoyage et filtrage des valeurs aberrantes.</p>
+                <p class="section-intro">3&nbsp;723 ventes d'une seule maison ou d'un seul appartement en 2024 (DVF), après nettoyage et filtrage des valeurs aberrantes.</p>
             </header>
 
             <dl class="mini-stats reveal">
-                <div><dt>Prix médian</dt><dd>4&nbsp;302 €/m²</dd></div>
-                <div><dt>50&nbsp;% central des ventes</dt><dd>3&nbsp;553–5&nbsp;217 €/m²</dd></div>
-                <div><dt>Médiane, maisons</dt><dd>4&nbsp;913 €/m²</dd></div>
-                <div><dt>Médiane, appartements</dt><dd>4&nbsp;191 €/m²</dd></div>
+                <div><dt>Prix médian</dt><dd>4&nbsp;351 €/m²</dd></div>
+                <div><dt>50&nbsp;% central des ventes</dt><dd>3&nbsp;611–5&nbsp;250 €/m²</dd></div>
+                <div><dt>Médiane, maisons</dt><dd>4&nbsp;960 €/m²</dd></div>
+                <div><dt>Médiane, appartements</dt><dd>4&nbsp;222 €/m²</dd></div>
             </dl>
 
             <div class="gallery">
@@ -281,7 +282,7 @@
                     <button class="shot-img" data-full="../images/price_distribution.png" aria-label="Agrandir : distribution des prix">
                         <img src="../images/price_distribution.png" alt="Histogramme du prix au mètre carré à Bordeaux, asymétrique à droite" loading="lazy">
                     </button>
-                    <figcaption><strong>Des prix asymétriques.</strong> La plupart des ventes se situent entre 3&nbsp;500 et 5&nbsp;200 €/m², avec une longue traîne de biens haut de gamme.</figcaption>
+                    <figcaption><strong>Des prix asymétriques.</strong> La plupart des ventes se situent entre 3&nbsp;600 et 5&nbsp;250 €/m², avec une longue traîne de biens haut de gamme.</figcaption>
                 </figure>
                 <figure class="shot reveal">
                     <button class="shot-img" data-full="../images/price_by_property_type.png" aria-label="Agrandir : maisons et appartements">
@@ -290,14 +291,14 @@
                     <figcaption><strong>Maisons vs. appartements.</strong> Les maisons ont une médiane au m² plus élevée, mais les deux distributions se chevauchent largement.</figcaption>
                 </figure>
                 <figure class="shot reveal">
-                    <button class="shot-img" data-full="../images/price_by_top10_postal_codes.png" aria-label="Agrandir : prix par code postal">
-                        <img src="../images/price_by_top10_postal_codes.png" alt="Diagramme en barres du prix moyen au mètre carré pour les cinq codes postaux de Bordeaux" loading="lazy">
+                    <button class="shot-img" data-full="../images/price_by_postal_code.png" aria-label="Agrandir : prix par code postal">
+                        <img src="../images/price_by_postal_code.png" alt="Diagramme en barres du prix médian au mètre carré pour les cinq codes postaux de Bordeaux" loading="lazy">
                     </button>
-                    <figcaption><strong>L'emplacement compte.</strong> Le 33000, centre historique, arrive en tête avec environ 4&nbsp;800 €/m² en moyenne. Les autres codes postaux se situent vers 4&nbsp;100–4&nbsp;300.</figcaption>
+                    <figcaption><strong>L'emplacement compte.</strong> Le 33000, centre historique, arrive en tête avec une médiane d'environ 4&nbsp;730 €/m². Les autres codes postaux se situent entre 3&nbsp;980 et 4&nbsp;140 environ.</figcaption>
                 </figure>
                 <figure class="shot reveal">
                     <button class="shot-img" data-full="../images/correlation_heatmap.png" aria-label="Agrandir : matrice de corrélation">
-                        <img src="../images/correlation_heatmap.png" alt="Matrice de corrélation entre prix au mètre carré, surface, nombre de pièces, coordonnées et valeur foncière" loading="lazy">
+                        <img src="../images/correlation_heatmap.png" alt="Matrice de corrélation entre prix au mètre carré, surface, nombre de pièces, surface de terrain et coordonnées" loading="lazy">
                     </button>
                     <figcaption><strong>La surface prédit mal le prix unitaire.</strong> Le prix au m² n'est presque pas corrélé à la surface : ce sont l'emplacement et la qualité qui le déterminent.</figcaption>
                 </figure>
